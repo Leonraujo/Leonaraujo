@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MILA | Construction & Design Brasília</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. CSS VARIABLES & RESET
+           ========================================= */
+        :root {
+            --primary-color: #2C3E50; /* Slate Blue/Grey - Corporate & Strong */
+            --secondary-color: #F39C12; /* Construction Yellow/Orange - Accent */
+            --bg-light: #ECF0F1; /* Concrete White */
+            --bg-dark: #1F252B; /* Dark Footer */
+            --text-main: #333333;
+            --text-light: #7F8C8D;
+            --white: #FFFFFF;
+            
+            --font-head: 'Exo 2', sans-serif; /* Modern, structural font */
+            --font-body: 'Open Sans', sans-serif;
+            
+            --container-width: 1200px;
+            --section-padding: 100px 0;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--white);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-head);
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* =========================================
+           2. UTILITIES
+           ========================================= */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .text-center { text-align: center; }
+
+        .section-subtitle {
+            display: block;
+            font-family: var(--font-head);
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 15px auto 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            font-family: var(--font-head);
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 2px solid var(--secondary-color);
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+        }
+
+        /* =========================================
+           3. HEADER
+           ========================================= */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 20px 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* =========================================
+           4. HERO SECTION
+           ========================================= */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.7)), url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            color: #ecf0f1;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero .btn {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .hero .btn:hover {
+            background-color: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        /* =========================================
+           5. ABOUT US
+           ========================================= */
+        .about {
+            padding: var(--section-padding);
+            background-color: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            border-bottom: 5px solid var(--secondary-color);
+            box-shadow: 20px 20px 0 var(--bg-light);
+        }
+
+        /* =========================================
+           6. SERVICES
+           ========================================= */
+        .services {
+            padding: var(--section-padding);
+            background-color: var(--bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-top: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-top: 4px solid var(--secondary-color);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        /* =========================================
+           7. ADVANTAGES
+           ========================================= */
+        .advantages {
+            padding: var(--section-padding);
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .advantages .section-subtitle {
+            color: var(--secondary-color);
+        }
+
+        .advantages h2, .advantages h3 {
+            color: var(--white);
+        }
+
+        .advantages p {
+            color: #bdc3c7;
+        }
+
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .adv-item {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        /* =========================================
+           8. PROCESS
+           ========================================= */
+        .process {
+            padding: var(--section-padding);
+            background-color: var(--white);
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .step-num {
+            font-family: var(--font-head);
+            font-size: 4rem;
+            color: rgba(44, 62, 80, 0.1);
+            font-weight: 700;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        .step-content {
+            position: relative;
+            z-index: 1;
+            padding-top: 20px;
+        }
+
+        /* =========================================
+           9. CONTACT
+           ========================================= */
+        .contact {
+            padding: var(--section-padding);
+            background-color: var(--bg-light);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            background: var(--white);
+            padding: 60px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+
+        .contact-info {
+            padding-right: 40px;
+            border-right: 1px solid #eee;
+        }
+
+        .info-item {
+            margin-bottom: 30px;
+        }
+
+        .info-item h5 {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--secondary-color);
+            background: #fff;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* =========================================
+           10. FOOTER
+           ========================================= */
+        footer {
+            background-color: var(--bg-dark);
+            color: #95a5a6;
+            padding: 60px 0;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 3rem; }
+            .about-grid, .contact-container, .adv-grid { grid-template-columns: 1fr; }
+            .contact-info { border-right: none; border-bottom: 1px solid #eee; padding-right: 0; padding-bottom: 40px; margin-bottom: 40px; }
+            .process-steps { flex-direction: column; }
+            .nav-wrapper { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">MILA <span>CONSTRUCOES</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Construction</a></li>
+                    <li><a href="#advantages">Why Us</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Engineering the Future of Brazil's Capital</h1>
+            <p>MILA delivers high-performance non-residential construction and industrial design solutions in the heart of Brasília. We build infrastructure that lasts.</p>
+            <a href="#contact" class="btn">Start Your Build</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container about-grid">
+            <div class="about-text">
+                <span class="section-subtitle">Who We Are</span>
+                <h2 class="section-title">The Structure of Excellence</h2>
+                <p>Located in Brasília, Distrito Federal, MILA CONSTRUCOES E DESIGN LTDA is a leading firm in the non-residential construction sector. Under the guidance of Leonardo Araujo de Paiva, we have established a reputation for delivering robust, industrial-grade projects with architectural precision.</p>
+                <p>We bridge the gap between heavy civil engineering and functional design. Our team understands the unique logistical and regulatory landscape of the Distrito Federal, allowing us to execute complex builds efficiently and safely.</p>
+                <p>Whether it is a new industrial facility or a large-scale commercial renovation, MILA focuses on structural integrity, sustainable practices, and the long-term operational needs of our clients.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1541976544383-304d9b3d5d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Brasilia Construction Site">
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Our Capabilities</span>
+                <h2 class="section-title">Integrated Solutions</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">&#127981;</div>
+                    <h3>Industrial Infrastructure</h3>
+                    <p>We specialize in the construction of warehouses, factories, and logistics centers. Our designs prioritize load-bearing capacity, workflow efficiency, and industrial safety compliance.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#127970;</div>
+                    <h3>Commercial Development</h3>
+                    <p>From corporate headquarters to retail complexes, we provide end-to-end construction services. We handle everything from the concrete skeleton to the finishing touches of the exterior.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#9874;</div>
+                    <h3>Structural Engineering</h3>
+                    <p>Our expertise extends to heavy civil engineering tasks, including deep foundations, structural reinforcement, and building exterior systems tailored to the Brazilian climate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages" class="advantages">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">The Mila Standard</span>
+                <h2 class="section-title">Why Partner With Us</h2>
+            </div>
+
+            <div class="adv-grid">
+                <div class="adv-item">
+                    <h3>Capital Expertise</h3>
+                    <p>Based in Brasília, we possess deep knowledge of local zoning laws, environmental regulations, and supply chains, ensuring smooth project execution in the DF region.</p>
+                </div>
+                <div class="adv-item">
+                    <h3>Integrated Design-Build</h3>
+                    <p>We combine design and construction under one roof. This seamless workflow eliminates communication gaps between architects and builders, reducing costs and delays.</p>
+                </div>
+                <div class="adv-item">
+                    <h3>Technical Precision</h3>
+                    <p>We adhere to the highest standards of safety and durability. Our projects are built to withstand heavy industrial use and stand the test of time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Workflow</span>
+                <h2 class="section-title">From Blueprint to Reality</h2>
+            </div>
+
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <div class="step-content">
+                        <h3>Feasibility & Planning</h3>
+                        <p>We conduct a thorough analysis of the site and client requirements, developing a viable structural plan and budget.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <div class="step-content">
+                        <h3>Construction Execution</h3>
+                        <p>Our teams mobilize on-site, executing earthworks, structural assembly, and systems installation with rigorous oversight.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <div class="step-content">
+                        <h3>Delivery & Compliance</h3>
+                        <p>We perform final inspections and systems testing to ensure the facility meets all regulatory standards before handover.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Get in Touch</span>
+                <h2 class="section-title">Initiate Your Project</h2>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <h5>Headquarters</h5>
+                        <p>BRASILIA, DISTRITO FEDERAL<br>Brazil</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <h5>Electronic Mail</h5>
+                        <p>info@milaconstrucoesedesign.info</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h5>Key Principal</h5>
+                        <p>Leonardo Araujo de Paiva</p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form action="#" method="POST">
+                        <input type="text" placeholder="Your Name / Company" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <select>
+                            <option value="" disabled selected>Project Type</option>
+                            <option value="Industrial">Industrial Facility</option>
+                            <option value="Commercial">Commercial Building</option>
+                            <option value="Other">Other Construction</option>
+                        </select>
+                        <textarea placeholder="Describe your construction needs..."></textarea>
+                        <button type="submit" class="btn">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 MILA CONSTRUCOES E DESIGN LTDA. All Rights Reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.6;">Nonresidential Building Construction & Design Services</p>
+        </div>
+    </footer>
+
+</body>
+</html>
